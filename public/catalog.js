@@ -17,12 +17,19 @@ let term = '';
 let graphMatches;
 let searchRequest;
 let confirmations = [];
+const sellerStockCells = [...document.querySelectorAll('[data-stock-id]')];
 
 function applyConfirmedStock(entries) {
   if (JSON.stringify(entries) === JSON.stringify(confirmations)) return;
   confirmations = entries;
+  for (const cell of sellerStockCells) {
+    const product = products.find(item => item.id === cell.dataset.stockId);
+    const listing = currentListings(product).find(offer => offer.shopId === 'sunny');
+    cell.textContent = formatRolls(listing.count);
+  }
   renderCatalog();
   if (!productPage.hidden) renderCatalogRoute();
+  document.dispatchEvent(new Event('stockroom:stock-updated'));
 }
 
 function confirmedVersion(productId) {
@@ -436,3 +443,16 @@ narrowCatalog.addEventListener('change', () => setFiltersOpen(false));
 
 setFiltersOpen(false);
 renderCatalog();
+
+
+async function refreshConfirmedStock() {
+  try {
+    const response = await fetch('/api/stock', { cache: 'no-store' });
+    if (response.ok) applyConfirmedStock((await response.json()).entries);
+  } catch {
+    // Keep showing the last loaded inventory while the stock service is unavailable.
+  }
+}
+
+refreshConfirmedStock();
+window.addEventListener('focus', refreshConfirmedStock);

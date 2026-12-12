@@ -1,12 +1,12 @@
 # Stockroom
 
-Stockroom is a prototype for searching Tokyo camera shop stock. **Business owners → Sunny Camera** opens the seller workspace. **Shelf check** supports the four products listed in that shop's demo inventory.
+Stockroom is a prototype for searching Tokyo camera shop stock. **Business owners → Sunny Camera** opens the seller workspace. The seller can upload an Excel workbook or CSV to update the dashboard’s stock and sales charts. Sales come from the Sold column in the latest movement import for each film.
 
 ## Run locally
 
-Use Node 22.13 or newer. Run `npm run dev` and open `http://localhost:4173`. The preview stores confirmed counts in an ignored local SQLite database.
+Use Node 22.13 or newer. Run `npm ci` to install dependencies, then run `npm run dev` and open `http://localhost:4173`. The preview stores confirmed counts in an ignored local SQLite database.
 
-For live photo analysis, create an API key in [Nebius Token Factory](https://tokenfactory.nebius.com/) and add it to the ignored `.env` file as `NEBIUS_API_KEY`. Restart the preview after setting the key. `NEBIUS_VISION_MODEL` optionally overrides `nvidia/Nemotron-3.5-Super-VL`. The worker sends the selected photo to Nebius when you choose **Analyze photo**. It does not store the image. The model suggestion stays in the review panel. Only **Confirm and update stock** writes the count to the catalog and history.
+For AI-assisted Excel imports, create an API key in [Nebius Token Factory](https://tokenfactory.nebius.com/) and set `NEBIUS_API_KEY` in the ignored `.env` file. Restart the preview after setting the key. `NEBIUS_VISION_MODEL` optionally overrides `nvidia/Nemotron-3.5-Super-VL`. Stockroom sends tab names and film titles to Nebius for suggestions and calculates quantities from the spreadsheet. **Apply stock update** writes reviewed counts to the catalog and history.
 
 ## Hosted preview
 

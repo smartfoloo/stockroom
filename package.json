@@ -2,10 +2,15 @@
   "name": "stockroom",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.13" },
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "node --env-file-if-exists=.env scripts/dev.mjs",
     "neo4j:seed": "node --env-file=.env scripts/seed-neo4j.mjs"
+  },
+  "devDependencies": {
+    "exceljs": "4.4.0"
   }
 }
