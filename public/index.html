@@ -1,0 +1,464 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stockroom — Find it around the corner</title><meta name="description" content="Search independent Tokyo camera shops in one place."><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--ink:#232323;--muted:#646464;--action:#232323;--line:#e7e7e7;--paper:#f6f6f6;--corner:3px}*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:#fff}button,input,select{font:inherit}button,a{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d5a719;outline-offset:4px}header{height:88px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;gap:24px}.brand{font:800 27px Manrope;letter-spacing:-1.4px;display:flex;gap:10px;align-items:center}.mark{width:27px;height:28px;display:inline-block;background:var(--action);clip-path:polygon(0 18%,50% 0,100% 18%,100% 82%,50% 100%,0 82%,0 58%,45% 74%,45% 54%,0 38%)}nav{display:flex;gap:32px;align-items:center;font-size:14px}nav button{border:0;background:none;color:#737373;padding:33px 0}nav button.active{color:var(--ink);box-shadow:inset 0 -3px var(--action)}.location{font-size:14px;display:flex;gap:9px;align-items:center}.location span{color:#8e8e8e}.workspace{border:1px solid #d8d8d8;border-radius: var(--corner);padding:11px 16px;background:white;font-size:14px}h1{font:600 54px/1.1 Manrope;letter-spacing:-2.5px;margin:0 0 17px} .page{max-width:1310px;margin:0 auto;padding:38px 5% 0}.intro{display:flex;justify-content:space-between;align-items:center;gap:16px}h2{font:700 27px Manrope;letter-spacing:-.8px;margin:0 0 7px}.sub{color:var(--muted);font-size:14px;margin:0}.demo{font-size:12px;background:#f2f2f2;border:1px solid #e4e4e4;padding:7px 10px;border-radius: var(--corner);color:#777777}.catalog{display:grid;grid-template-columns:245px 1fr;gap:32px}.filters{border-right:1px solid var(--line);padding-right:25px}.filter-title{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:15px}.reset{background:none;border:0;font-size:12px;color:var(--muted)}.filter-group{padding:24px 0;border-bottom:1px solid var(--line)}.filter-group h4{font-size:14px;margin:0 0 17px;font-weight:600}.check{display:flex;align-items:center;gap:9px;font-size:14px;margin:13px 0;color:#5f5f5f}.check input{accent-color:var(--action);width:16px;height:16px}.check small{margin-left:auto;color:#9d9d9d}.result-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;font-size:14px}.result-top select{border:1px solid var(--line);border-radius: var(--corner);padding:9px 14px;background:white;color:#646464}.product{border:1px solid var(--line);border-radius: var(--corner);margin-bottom:18px;overflow:hidden}.product-head{display:flex;padding:24px;gap:24px;align-items:center}.product-img{width:118px;height:118px;object-fit:contain;background:#f6f6f6;border-radius: var(--corner)}.product-copy{flex:1}.product-copy small{color:#7c7c7c;font-size:12px}.product h3{font:700 21px Manrope;margin:7px 0 9px;letter-spacing:-.6px}.tags{display:flex;gap:7px}.tag{font-size:12px;background:#f3f3f3;border-radius: var(--corner);padding:4px 8px;color:#767676}.availability{text-align:right;align-self:flex-start;padding-top:6px}.availability strong{display:block;color:var(--action);font-size:14px}.availability small{display:block;color:#969696;font-size:12px;margin-top:8px}.shop{display:grid;grid-template-columns:1.7fr .7fr .8fr .7fr;gap:12px;align-items:center;padding:18px 24px;border-top:1px solid var(--line);font-size:14px}.shop-name{font-weight:600}.shop-name small{display:block;font-weight:400;color:#8e8e8e;font-size:12px;margin-top:5px}.stock{color:var(--action);font-weight:500}.stock.low{color:#ad7e26}.stock:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:7px}.updated{font-size:12px;color:#909090}.price{text-align:right}.price small{color:#979797;font-size:12px}.product-foot{padding:12px 24px;background:#fbfbfb;display:flex;justify-content:space-between;font-size:12px;color:#828282}.product-foot button{border:0;background:none;color:var(--action);font-weight:600}.bottom-note{text-align:center;color:#999999;font-size:12px;margin:30px 0}.feature{background:var(--paper);border-radius: var(--corner);padding:28px 34px;display:flex;gap:25px;align-items:center;margin:40px 0}.feature-icon{font-size:32px}.feature h3{font:700 18px Manrope;margin:0 0 6px}.feature p{font-size:14px;color:#7f7f7f;margin:0}.feature button{margin-left:auto;white-space:nowrap;background:white;border:1px solid #dbdbdb;border-radius: var(--corner);padding:12px 18px;color:var(--ink)}footer{border-top:1px solid var(--line);padding:28px 5%;display:flex;justify-content:space-between;font-size:12px;color:#909090}.seller{background:#f7f7f7;min-height:calc(100vh - 88px);padding:36px 5%}.seller-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.seller small{color:#818181}.seller h1{font-size:35px;margin:9px 0;letter-spacing:-1.4px}.seller-grid{display:grid;grid-template-columns:1fr 350px;gap:24px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:25px}.stat{background:white;padding:23px;border:1px solid var(--line);border-radius: var(--corner)}.stat b{font:700 31px Manrope;display:block;margin-top:12px}.panel{background:white;border:1px solid var(--line);border-radius: var(--corner);padding:25px}.panel h3{margin:0 0 20px;font:700 18px Manrope}.inventory-row{display:grid;grid-template-columns:1fr 70px 110px;gap:15px;padding:21px 0;border-top:1px solid var(--line);align-items:center;font-size:14px}.inventory-row small{display:block;margin-top:6px;font-size:12px}.inventory-row button{background:#f5f5f5;border:1px solid #e0e0e0;border-radius: var(--corner);padding:8px;color:var(--action)}.review-photo{width:100%;height:170px;object-fit:cover;border-radius: var(--corner)}.review-counts{display:flex;justify-content:space-around;text-align:center;padding:22px 0}.review-counts b{display:block;font:700 30px Manrope;margin-top:7px}.notice{font-size:14px;line-height:1.6;background:#fff9e7;padding:14px;border-radius: var(--corner);color:#89713c}.primary{background:var(--action);color:white;border:0;padding:13px 18px;border-radius: var(--corner);font-weight:500}.full{width:100%;margin-top:17px}.hidden{display:none!important}.modal{position:fixed;inset:0;background:#17171777;display:grid;place-items:center;z-index:10;padding:20px}.modal-box{background:white;border-radius: var(--corner);padding:32px;max-width:450px;width:100%;position:relative}.modal-box h2{font-size:24px}.modal-box p{font-size:15px;line-height:1.7;color:#7a7a7a}.close{position:absolute;right:15px;top:12px;background:none;border:0;font-size:25px}.modal-box input{width:100%;padding:12px;border:1px solid #dadada;border-radius: var(--corner)}.empty{padding:60px;text-align:center;color:#7c7c7c}.toggle{border:1px solid #e2e2e2;border-radius: var(--corner);background:#fff;padding:10px 16px;font-size:14px}@media(max-width:900px){header{padding:0 5%;height:74px}.location{display:none}nav{gap:20px}nav button{padding:26px 0}h1{font-size:45px}.catalog{grid-template-columns:1fr}.filters{display:none}.seller-grid{grid-template-columns:1fr}.seller-grid aside{max-width:100%}.workspace{display:none}.page{padding-top:28px}}@media(max-width:600px){.brand{font-size:23px}header{gap:12px}nav{gap:16px}nav button{font-size:12px}h1{font-size:39px;letter-spacing:-1.6px}.intro{align-items:flex-start}h2{font-size:23px}.demo{font-size:10px;white-space:nowrap}.product-head{padding:18px;gap:15px}.product-img{width:83px;height:95px}.product h3{font-size:17px}.availability{display:none}.shop{padding:16px;grid-template-columns:1.5fr .8fr .6fr;font-size:12px}.updated{display:none}.shop-name small{font-size:11px}.product-foot{padding:12px 16px}.feature{padding:24px;align-items:flex-start;flex-wrap:wrap;gap:15px}.feature button{margin-left:0}.feature-icon{display:none}.stats{gap:8px}.stat{padding:16px 12px;font-size:12px}.stat b{font-size:26px}.seller{padding:28px 4%}.seller h1{font-size:29px}.seller-top{gap:12px}.seller-top .primary{font-size:12px}.panel{padding:20px}.inventory-row{grid-template-columns:1fr 40px 80px;font-size:12px;gap:8px}footer{gap:20px;line-height:1.7}}
+
+.search-field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.search-field input {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  background: transparent;
+  color: var(--ink);
+}
+.suggestion-wheel {
+  --row-height: 1.5rem;
+  position: absolute;
+  inset: 50% 0 auto;
+  overflow: hidden;
+  height: 2rem;
+  transform: translateY(-50%);
+  mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent);
+  pointer-events: none;
+  color: #696969;
+  font-size: 0.9375rem;
+}
+.suggestion-reel {
+  margin: 0;
+  padding: 0.25rem 0 0;
+  list-style: none;
+  animation: suggest-queries 9s cubic-bezier(0.28, 0.7, 0.3, 1) infinite;
+}
+.suggestion-reel li {
+  height: var(--row-height);
+  line-height: var(--row-height);
+  white-space: nowrap;
+}
+.search-field input:not(:placeholder-shown) + .suggestion-wheel {
+  display: none;
+}
+@keyframes suggest-queries {
+  0%, 27% { transform: translateY(0); }
+  33.333%, 60% { transform: translateY(calc(-1 * var(--row-height))); }
+  66.666%, 93% { transform: translateY(calc(-2 * var(--row-height))); }
+  100% { transform: translateY(calc(-3 * var(--row-height))); }
+}
+@media (max-width: 600px) {
+  .suggestion-wheel { font-size: 0.8125rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .suggestion-reel { animation: none; }
+}
+
+.site-header {
+  height: auto;
+  display: block;
+  padding: 0 5%;
+  background: #fff;
+}
+.header-inner {
+  max-width: 1120px;
+  min-height: 3.75rem;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.site-header .brand {
+  font-size: 1.375rem;
+  letter-spacing: -0.055em;
+  flex-shrink: 0;
+}
+.site-header .mark {
+  width: 22px;
+  height: 23px;
+}
+.header-actions { gap: 1.5rem; }
+.header-actions button { padding: 0.5rem 0; }
+.header-actions .business-link,
+.header-actions .login-button {
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.header-actions button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.account-label { color: #606060; }
+.seller { min-height: calc(100vh - 3.75rem); }
+.login-dialog {
+  width: min(440px, calc(100% - 2rem));
+  padding: 2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--corner);
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 18px 64px #17171726;
+}
+.login-dialog::backdrop { background: #17171777; }
+.login-dialog h2 { padding-right: 1.25rem; }
+.login-dialog p { margin: 0 0 1.4rem; color: #606060; }
+.demo-account {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  margin-top: 0.625rem;
+  padding: 0.875rem;
+  border: 1px solid #e2e2e2;
+  border-radius: var(--corner);
+  background: #f9f9f9;
+  color: var(--ink);
+  text-align: left;
+}
+.demo-account[hidden] { display: none; }
+.demo-account:hover { background: #f1f1f1; }
+.account-avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: #e9e9e9;
+  color: var(--action);
+  font-weight: 700;
+}
+.account-avatar.shop-avatar { background: #f7edbb; color: #6b521d; }
+.demo-account small { display: block; margin-top: 0.25rem; color: #606060; font-size: 0.875rem; }
+@media (max-width: 600px) {
+  .header-actions { gap: 0.625rem; }
+  .header-actions .login-button { font-size: 0.875rem; }
+  .account-label { display: none; }
+  .login-dialog { padding: 1.5rem; }
+}
+
+body:has(#customer:not(.hidden)) .site-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  border: 0;
+  background: linear-gradient(#0009, transparent);
+}
+body:has(#customer:not(.hidden)) .site-header .brand { display: none; }
+body:has(#customer:not(.hidden)) .header-inner { justify-content: flex-end; }
+body:has(#customer:not(.hidden)) .header-actions button,
+body:has(#customer:not(.hidden)) .account-label {
+  color: #fff;
+  text-shadow: 0 1px 4px #000;
+}
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(350px, 67vh, 620px);
+  height: clamp(350px, 67svh, 620px);
+  isolation: isolate;
+  background: #242424;
+}
+.hero-image {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+  filter: grayscale(.82) brightness(.94);
+}
+.hero-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.18em;
+  margin: 0;
+  color: #fff;
+  font: 800 clamp(2.7rem, 7.2vw, 6.25rem)/1 Manrope, sans-serif;
+  letter-spacing: -0.07em;
+  text-shadow: 0 2px 22px #000b;
+}
+.hero-brand .mark {
+  width: 0.76em;
+  height: 0.8em;
+  background: currentColor;
+}
+.catalog-heading-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(44%, 31rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem 1.5rem;
+}
+.catalog-heading-row h2 { margin: 0; min-height: 3.25rem; display: flex; align-items: center; }
+.search {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.2rem 0.25rem 0.2rem 0.65rem;
+  border-bottom: 1px solid #a8a8a8;
+  color: var(--ink);
+  background: #fff;
+}
+.search:focus-within {
+  border-bottom-color: var(--ink);
+  box-shadow: 0 1px 0 var(--ink);
+}
+.search-options {
+  list-style: none;
+  margin: 0;
+  padding: 0.3rem 0;
+  border: 1px solid var(--line);
+  border-top: 0;
+  background: #fff;
+}
+.search-options li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.72rem 0.75rem;
+  cursor: pointer;
+}
+.search-options li:hover, .search-options li[aria-selected='true'] { background: #f0f0f0; }
+.search-options small { color: var(--muted); white-space: nowrap; }
+.search-field input {
+  display: block;
+  border: 0;
+  outline: 0;
+  min-height: 2.75rem;
+  padding: 0.5rem 0;
+  font-size: 1rem;
+}
+.search-submit {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--corner);
+  color: inherit;
+  background: transparent;
+}
+.search-submit:hover { color: #5e5e5e; }
+.search-submit:focus-visible { outline: 2px solid currentColor; outline-offset: 0; }
+.search-icon {
+  position: relative;
+  width: 0.94rem;
+  height: 0.94rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  transform: translate(-0.1rem, -0.1rem);
+}
+.search-icon::after {
+  content: '';
+  position: absolute;
+  width: 0.52rem;
+  height: 2px;
+  background: currentColor;
+  border-radius: 1px;
+  top: calc(100% - 1px);
+  left: calc(100% - 1px);
+  transform-origin: 0 50%;
+  transform: rotate(45deg);
+}
+@media (max-width: 680px) {
+  .catalog-heading-row { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+  .catalog-heading-row h2 { min-height: 0; }
+}
+@media (max-width: 600px) {
+  .hero { height: clamp(310px, 62svh, 520px); }
+  .hero-image { object-position: center 40%; }
+}
+</style><link rel="stylesheet" href="catalog.css"></head><body><header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#" aria-label="Stockroom home">
+      <span class="mark" aria-hidden="true"></span>stockroom
+    </a>
+    <nav class="header-actions" aria-label="Stockroom">
+      <button class="business-link" type="button" onclick="openLogin(true)">Business owners</button>
+      <button class="login-button" id="loginButton" type="button" onclick="openLogin()">Log in</button>
+      <span class="account-label hidden" id="accountLabel"></span>
+      <button class="login-button hidden" id="logoutButton" type="button">Log out</button>
+    </nav>
+  </div>
+</header>
+<main id="customer"><section class="hero" aria-labelledby="heroHeading">
+  <img class="hero-image" src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&amp;fit=crop&amp;w=2400&amp;q=85" alt="" fetchpriority="high">
+  <h1 id="heroHeading" class="hero-brand"><span class="mark" aria-hidden="true"></span>stockroom</h1>
+</section>
+<section class="page" id="catalog" aria-labelledby="catalogHeading">
+  <div class="catalog-heading-row">
+    <h2 id="catalogHeading">Browse film</h2>
+    <div class="catalog-search">
+    <form class="search" role="search">
+      <div class="search-field">
+        <input id="query" role="combobox" aria-label="Search products" aria-autocomplete="list" aria-expanded="false" aria-controls="searchOptions" autocomplete="off" maxlength="120" placeholder=" ">
+        <div class="suggestion-wheel" aria-hidden="true">
+          <ul class="suggestion-reel">
+            <li>Portra 400</li>
+            <li>Gold 200</li>
+            <li>Ilford HP5</li>
+            <li>Portra 400</li>
+          </ul>
+        </div>
+      </div>
+      <button class="search-submit" type="submit" aria-label="Search"><span class="search-icon" aria-hidden="true"></span></button>
+    </form>
+    <ul class="search-options" id="searchOptions" role="listbox" aria-label="Film suggestions" hidden></ul>
+    </div>
+  </div>
+  <div class="catalog">
+    <button class="mobile-filter-toggle" id="mobileFilterToggle" type="button" aria-expanded="false" aria-controls="filterPanel"><span class="filter-icon" aria-hidden="true"></span>Filters</button>
+    <div class="filter-scrim" id="filterScrim" aria-hidden="true"></div>
+    <aside class="filter-panel is-collapsed" id="filterPanel" aria-label="Product filters">
+      <button class="filter-toggle" id="filterToggle" type="button" aria-expanded="false" aria-controls="filterContents" aria-label="Show filters">
+        <span class="filter-label">Filters</span><span class="filter-icon" aria-hidden="true"></span>
+      </button>
+      <div class="filter-contents" id="filterContents" inert>
+        <div class="filter-group" role="group" aria-labelledby="filmFormatHeading">
+          <h3 id="filmFormatHeading">Film format</h3>
+          <label class="check"><input type="radio" name="format" value="all" checked>All film</label>
+          <label class="check"><input type="radio" name="format" value="35mm">35mm film</label>
+          <label class="check"><input type="radio" name="format" value="120">120 film</label>
+        </div>
+        <div class="filter-group">
+          <h3>Availability</h3>
+          <label class="check"><input type="checkbox" id="inStock" checked>In stock only</label>
+        </div>
+        <div class="filter-group"><h3>Neighbourhood</h3><div id="areaOptions"></div></div>
+        <div class="filter-group"><h3>Brand</h3><div id="brandOptions"></div></div>
+        <button class="filter-reset" id="resetFilters" type="button">Reset filters</button>
+      </div>
+    </aside>
+    <div class="catalog-results">
+      <div class="result-top">
+        <div><span id="resultCount" aria-live="polite"></span><small id="searchSource" class="sub" role="status" hidden></small></div>
+        <select id="sortProducts" aria-label="Sort products">
+          <option value="popular">Most popular</option><option value="name">Product name</option><option value="stock">Most stock</option>
+        </select>
+      </div>
+      <div id="results" class="product-grid"></div>
+    </div>
+  </div>
+  <div class="feature" id="shopInvitation">
+    <div class="feature-icon" aria-hidden="true">▧</div>
+    <div><h3>Run a camera shop?</h3><p>Share your stock with shoppers across Tokyo.</p></div>
+    <button type="button" onclick="openLogin(true)">Log in to manage stock</button>
+  </div>
+</section></main>
+<main id="productDetail" class="product-detail" hidden></main>
+<main id="seller" class="seller hidden"><div class="seller-top"><div><small>Shop workspace / Inventory</small><h1>Good morning, camera people.</h1><p class="sub">Sunny Camera · Shinjuku <span class="demo" style="margin-left:10px">Demo workspace</span></p></div><button class="primary" onclick="info('Record a delivery','In the full product, you’ll select a product and add the number of units received. Your shop’s public count updates after you confirm.')">＋ Record delivery</button></div><div class="stats"><div class="stat">Products listed<b>24</b><small>Across your shelves</small></div><div class="stat">In stock<b>21</b><small>Ready to be discovered</small></div><div class="stat">Needs a count check<b style="color:#b18a2b">1</b><small>A quick look will help</small></div></div><div class="seller-grid"><section class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Your inventory</h3><span class="demo">Sample data</span></div><p class="sub" style="margin-bottom:24px">A shared product record. Your own stock count.</p><div class="inventory-row"><span>Kodak Portra 400<small>35mm · Listed as “Portra 400 135”</small></span><b data-stock-id="portra-400-35mm">5 rolls</b><button onclick="info('Record a sale','This preview shows where staff will record a sale. In the connected product, a confirmed sale reduces the available stock automatically.')">Record sale</button></div><div class="inventory-row"><span>Kodak Gold 200<small>35mm · 36 exposures</small></span><b data-stock-id="gold-200-35mm">12 rolls</b><button onclick="info('Record a sale','Select a quantity and confirm the sale to update the shop’s public stock count. This is a visual prototype.')">Record sale</button></div><div class="inventory-row"><span>Ilford HP5 Plus 400<small>35mm · 36 exposures</small></span><b data-stock-id="hp5-plus-35mm">8 rolls</b><button onclick="info('Record a sale','Select a quantity and confirm the sale to update the shop’s public stock count. This is a visual prototype.')">Record sale</button></div><div class="inventory-row"><span>Kodak Portra 400<small>120 · Separate from the 35mm product</small></span><b data-stock-id="portra-400-120">3 rolls</b><button onclick="info('Record a sale','120 film has its own stock count. This is a visual prototype.')">Record sale</button></div><div style="margin-top:25px;background:#f6f6f6;padding:19px;border-radius: var(--corner)"><h3 style="font-size:15px;margin:0 0 8px">Different names. The same film.</h3><p class="sub" style="line-height:1.7">“Portra 400 135” and “Portra 400 35mm” are grouped under one 35mm product. The 120 format keeps its own listing.</p></div></section><aside class="panel shelf-panel">
+  <h3>Shelf check</h3>
+  <form id="shelfForm">
+    <label class="shelf-label" for="shelfProduct">Product</label>
+    <select id="shelfProduct">
+      <option value="portra-400-35mm">Kodak Portra 400 · 35mm</option>
+      <option value="gold-200-35mm">Kodak Gold 200 · 35mm</option>
+      <option value="hp5-plus-35mm">Ilford HP5 Plus 400 · 35mm</option>
+      <option value="portra-400-120">Kodak Portra 400 · 120</option>
+    </select>
+    <label class="shelf-label" for="shelfPhoto">Shelf photo</label>
+    <input type="file" id="shelfPhoto" accept="image/jpeg,image/png,image/webp" aria-describedby="shelfPhotoHint">
+    <p class="shelf-hint" id="shelfPhotoHint">Keep the labels visible. JPG, PNG, or WebP up to 4 MB.</p>
+    <img class="review-photo" id="shelfPreview" alt="Photo selected for this shelf check" hidden>
+    <div class="shelf-actions">
+      <button class="primary" id="analyzePhoto" type="button" disabled>Analyze photo</button>
+      <button class="toggle" id="manualCount" type="button">Count manually</button>
+    </div>
+    <div class="review-counts">
+      <div><small>Recorded</small><b id="shelfRecorded">5</b></div>
+      <div><small>Nebius suggestion</small><b id="shelfSuggested">—</b></div>
+    </div>
+    <p class="shelf-hint" id="shelfNotes"></p>
+    <p class="shelf-status" id="shelfStatus" role="status"></p>
+    <div id="countReview" hidden>
+      <label class="shelf-label" for="confirmedCount">Confirmed rolls</label>
+      <input id="confirmedCount" type="number" min="0" max="500" step="1" required>
+      <button class="primary full" id="confirmCount" type="submit">Confirm and update stock</button>
+    </div>
+  </form>
+</aside></div></main><footer><span>© 2026 Stockroom</span><span>Tokyo, Japan</span></footer><div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this)closeModal()"><div class="modal-box"><button class="close" onclick="closeModal()" aria-label="Close">×</button><h2 id="modalTitle"></h2><p id="modalText"></p><button class="primary full" onclick="closeModal()">Got it</button></div></div>
+<dialog class="login-dialog" id="loginDialog" aria-labelledby="loginTitle" aria-describedby="loginDescription">
+  <form method="dialog">
+    <button class="close" aria-label="Close login">×</button>
+  </form>
+  <h2 id="loginTitle">Log in to Stockroom</h2>
+  <p id="loginDescription">Choose a demo account to see its view.</p>
+  <button class="demo-account" type="button" data-account="customer" autofocus>
+    <span class="account-avatar" aria-hidden="true">C</span>
+    <span><strong>Customer</strong><small>Search film and check stock around Tokyo.</small></span>
+  </button>
+  <button class="demo-account" type="button" data-account="sunny-camera">
+    <span class="account-avatar shop-avatar" aria-hidden="true">S</span>
+    <span><strong>Sunny Camera</strong><small>Store owner · Manage inventory and review counts.</small></span>
+  </button>
+</dialog>
+<script src="catalog-data.js"></script>
+<script src="catalog.js"></script>
+<script>
+function info(t,p){document.getElementById('modalTitle').textContent=t;document.getElementById('modalText').textContent=p;document.getElementById('modal').classList.remove('hidden');document.querySelector('.close').focus()}function closeModal(){document.getElementById('modal').classList.add('hidden')}document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+const demoAccounts = new Map([
+  ['customer', { name: 'Customer', role: 'customer' }],
+  ['sunny-camera', { name: 'Sunny Camera', role: 'seller' }],
+]);
+const accountStorageKey = 'stockroom-demo-account';
+const loginDialog = document.getElementById('loginDialog');
+const loginButton = document.getElementById('loginButton');
+const logoutButton = document.getElementById('logoutButton');
+const accountLabel = document.getElementById('accountLabel');
+
+function openLogin(ownerOnly = false) {
+  if (ownerOnly && !document.getElementById('seller').classList.contains('hidden')) {
+    window.scrollTo(0, 0);
+    return;
+  }
+
+  document.getElementById('loginTitle').textContent = ownerOnly ? 'Log in to manage your shop' : 'Log in to Stockroom';
+  document.getElementById('loginDescription').textContent = ownerOnly
+    ? 'Open the shop workspace with the Sunny Camera demo account.'
+    : 'Choose a demo account to see its view.';
+  loginDialog.querySelector('[data-account="customer"]').hidden = ownerOnly;
+  loginDialog.showModal();
+  if (ownerOnly) loginDialog.querySelector('[data-account="sunny-camera"]').focus();
+}
+
+function showAccount(accountId) {
+  const account = demoAccounts.get(accountId);
+  const viewId = account?.role ?? 'customer';
+
+  document.getElementById('customer').classList.toggle('hidden', viewId !== 'customer');
+  document.getElementById('seller').classList.toggle('hidden', viewId !== 'seller');
+  loginButton.classList.toggle('hidden', Boolean(account));
+  logoutButton.classList.toggle('hidden', !account);
+  accountLabel.classList.toggle('hidden', !account);
+  accountLabel.textContent = account?.name ?? '';
+  document.getElementById('shopInvitation').classList.toggle('hidden', Boolean(account));
+  renderCatalogRoute();
+}
+
+loginDialog.querySelectorAll('[data-account]').forEach((button) => {
+  button.addEventListener('click', () => {
+    const { account } = button.dataset;
+    sessionStorage.setItem(accountStorageKey, account);
+    loginDialog.close();
+    showAccount(account);
+    window.scrollTo(0, 0);
+    logoutButton.focus();
+  });
+});
+
+logoutButton.addEventListener('click', () => {
+  sessionStorage.removeItem(accountStorageKey);
+  showAccount(null);
+  window.scrollTo(0, 0);
+  loginButton.focus();
+});
+
+showAccount(sessionStorage.getItem(accountStorageKey));
+</script><script src="shelf-check.js"></script></body></html>
