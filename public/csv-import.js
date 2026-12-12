@@ -1,4 +1,5 @@
 const csvFile = document.getElementById('csvFile');
+const csvMatchTip = document.getElementById('csvMatchTip');
 const csvRows = document.getElementById('csvRows');
 const csvStatus = document.getElementById('csvStatus');
 const csvApply = document.getElementById('csvApply');
@@ -69,6 +70,7 @@ function renderCsvRows() {
     if (row.saved) group.append(hint);
     csvRows.append(group);
   }
+  csvMatchTip.hidden = !csvDraft.some(row => !row.saved);
   csvApply.hidden = !csvDraft.length;
   csvApply.disabled = csvDraft.some(row => !row.productId);
 }
