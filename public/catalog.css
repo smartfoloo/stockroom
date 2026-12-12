@@ -318,3 +318,9 @@
 .shelf-status { background: var(--paper); padding: 0.75rem; }
 .shelf-status:empty, .shelf-hint:empty { display: none; }
 .shelf-error { background: #fff2ef; color: #822a1e; }
+
+.csv-panel { padding-bottom: 1.25rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.csv-examples { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; font-size: 0.875rem; }
+.csv-examples a { text-decoration: underline; text-underline-offset: 0.2em; }
+.csv-row { display: grid; gap: 0.45rem; padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
+.csv-row span { font-size: 0.875rem; color: var(--muted); }

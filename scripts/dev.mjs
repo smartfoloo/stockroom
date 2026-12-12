@@ -9,6 +9,8 @@ const { default: worker } = await import('../dist/server/index.js');
 const database = new DatabaseSync('.stockroom-local.sqlite');
 const migrated = database.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'stock_confirmations'").get();
 if (!migrated) database.exec(await readFile(new URL('../drizzle/0000_stock_confirmations.sql', import.meta.url), 'utf8'));
+const csvMigrated = database.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'csv_product_matches'").get();
+if (!csvMigrated) database.exec(await readFile(new URL('../drizzle/0001_csv_stock.sql', import.meta.url), 'utf8'));
 const DB = {
   prepare(sql) {
     const statement = database.prepare(sql);

@@ -182,7 +182,7 @@ function offerRow(offer) {
 function recentStockUpdates(product) {
   const realUpdates = confirmations.filter(entry => entry.product_id === product.id).map(entry => ({
     name: shops.sunny.name,
-    activity: entry.basis === 'photo' ? 'Photo count confirmed' : 'Manual count confirmed',
+    activity: entry.source === 'csv' ? 'CSV stock imported' : entry.basis === 'photo' ? 'Photo count confirmed' : 'Manual count confirmed',
     minutes: minutesSince(entry.confirmed_at),
     count: entry.count,
     previousCount: entry.previous_count,

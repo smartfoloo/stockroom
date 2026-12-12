@@ -128,7 +128,7 @@ async function estimate(request, env, url) {
 
 async function stockState(env) {
   const { results } = await env.DB.prepare(`
-    SELECT id, product_id, count, previous_count, confirmed_at, basis FROM (
+    SELECT id, product_id, count, previous_count, confirmed_at, basis, source FROM (
       SELECT *, ROW_NUMBER() OVER (PARTITION BY product_id ORDER BY id DESC) AS position FROM stock_confirmations
     ) WHERE position <= 4 ORDER BY id DESC
   `).all();
@@ -157,6 +157,42 @@ async function confirm(request, env) {
   return json(await stockState(env));
 }
 
+async function csvStock(request, env, preview) {
+  const bytes = await readBody(request, 32000);
+  if (!bytes) return problem('The import is too large.', 413);
+  let rows;
+  try { rows = JSON.parse(new TextDecoder().decode(bytes)); } catch { return problem('Invalid import data.', 400); }
+  if (!Array.isArray(rows) || rows.length < 1 || rows.length > 50 || rows.some(row =>
+    typeof row?.sku !== 'string' || !row.sku.trim() || row.sku.length > 80 || !validCount(row.count))) {
+    return problem('Use up to 50 rows with a SKU and a quantity from 0 to 500.', 400);
+  }
+  rows = rows.map(row => ({ ...row, sku: row.sku.trim().toUpperCase() }));
+  if (new Set(rows.map(row => row.sku)).size !== rows.length) return problem('Each SKU must appear only once per import.', 400);
+  if (preview) {
+    const [matches, stock] = await Promise.all([
+      env.DB.prepare('SELECT sku, product_id FROM csv_product_matches WHERE sku IN (SELECT value FROM json_each(?))').bind(JSON.stringify(rows.map(row => row.sku))).all(),
+      stockState(env),
+    ]);
+    const saved = new Map(matches.results.map(row => [row.sku, row.product_id]));
+    return json({ matches: rows.map(row => ({ sku: row.sku, productId: saved.get(row.sku) ?? null })), entries: stock.entries });
+  }
+  if (rows.some(row => !shopProducts.has(row.productId) || !Number.isSafeInteger(row.version) || row.version < 0)) {
+    return problem('Confirm a film for each SKU before updating stock.', 400);
+  }
+  if (new Set(rows.map(row => row.productId)).size !== rows.length) return problem('This snapshot must have only one row per film. Combine duplicates before importing.', 400);
+  const updates = rows.map(row => ({sku: row.sku, productId: row.productId, count: row.count, version: row.version, baseline: shopProducts.get(row.productId).baseline }));
+  try {
+    await env.DB.prepare(`INSERT INTO csv_stock_rows(sku, product_id, count, version, baseline, imported_at)
+      SELECT json_extract(value,'$.sku'), json_extract(value,'$.productId'), json_extract(value,'$.count'),
+             json_extract(value,'$.version'), json_extract(value,'$.baseline'), ? FROM json_each(?)`)
+      .bind(new Date().toISOString(), JSON.stringify(updates)).run();
+  } catch (error) {
+    if (/CSV (?:match|stock) changed/.test(error.message)) return problem('A match or stock count changed. Preview the CSV again before importing.', 409);
+    throw error;
+  }
+  return json(await stockState(env));
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -181,12 +217,13 @@ export default {
         return problem('Confirmed stock is temporarily unavailable.', 503);
       }
     }
-    if (url.pathname === '/api/shelf-check' || url.pathname === '/api/stock/confirm') {
+    if (['/api/shelf-check', '/api/stock/confirm', '/api/stock/csv', '/api/stock/csv-preview'].includes(url.pathname)) {
       if (request.method !== 'POST') return problem('Use POST for this action.', 405);
       // The hosted Site is owner-only. The browser's demo account chooser is not authorization.
       if (!request.headers.get('oai-authenticated-user-id')) return problem('Sign in to the private Stockroom preview first.', 401);
       if (request.headers.get('origin') !== url.origin) return problem('Open Stockroom to submit a shelf check.', 403);
       try {
+        if (url.pathname.startsWith('/api/stock/csv')) return await csvStock(request, env, url.pathname.endsWith('preview'));
         return url.pathname === '/api/shelf-check' ? await estimate(request, env, url) : await confirm(request, env);
       } catch {
         return problem('The stock service is temporarily unavailable. Try again.', 503);
